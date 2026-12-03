@@ -153,6 +153,23 @@ class RelationTransition(nn.Module):
         )
 
 
+def web_motion_loss(model, window):
+    """Forecast role motion and relative motion between two annotated landmarks."""
+    xy = window["xy"][None]
+    loss = F.smooth_l1_loss(model.predict(xy[:, :-1])[:, 0], relations(xy[:, -1]))
+    if "landmark_xy" not in window:
+        return loss
+    landmarks = window["landmark_xy"]
+    if landmarks.shape != (HISTORY + 1, 2, 3, 2):
+        raise ValueError("Expected landmark_xy[6,2,3,2]")
+    tracks = landmarks.transpose(0, 1)
+    pred = model.predict(tracks[:, :-1])[:, 0]
+    actual = relations(tracks[:, -1])
+    endpoints = F.smooth_l1_loss(pred, actual)
+    span = F.smooth_l1_loss(pred[1] - pred[0], actual[1] - actual[0])
+    return (loss + endpoints + span) / 3
+
+
 def response_loss(imagined, recorded):
     """Axis 1 is the paired perturbation, ordered negative then positive."""
     if imagined.shape != recorded.shape or imagined.ndim < 3 or imagined.shape[1] != 2:
@@ -346,10 +363,7 @@ def train_offline(args, files):
                     logits, d["success"].reshape_as(logits)
                 )
             elif args.stage == "web":
-                xy = d["xy"][None]
-                loss = F.smooth_l1_loss(
-                    model.predict(xy[:, :-1])[:, 0], relations(xy[:, -1])
-                )
+                loss = web_motion_loss(model, d)
             elif args.stage == "robot":
                 xy, rgb, action = d["xy"], d["images"] / 255, d["commands"]
                 if xy.shape != (HISTORY + CHUNK, 3, 2) or action.shape != (
@@ -830,7 +844,16 @@ def smoke():
             epochs=1,
             output=str(root / "web.pt"),
         )
-        train_offline(args, [web])
+        paired = torch.stack((points[0], points[0].clone()), dim=1)
+        paired[-1, 1, 1, 0] += 0.4
+        single = {"xy": points[0]}
+        assert not torch.isclose(
+            web_motion_loss(relation, single),
+            web_motion_loss(relation, {**single, "landmark_xy": paired}),
+        )
+        paired_file = root / "bar.npz"
+        np.savez(paired_file, xy=points[0].numpy(), landmark_xy=paired.numpy())
+        train_offline(args, [web, paired_file])
         args.stage, args.relation, args.output = (
             "robot",
             args.output,
