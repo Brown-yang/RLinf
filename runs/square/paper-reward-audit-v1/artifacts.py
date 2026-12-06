@@ -30,6 +30,7 @@ with destination.with_suffix(".tmp").open("w") as f:
     for p in sorted(
         [
             *root.glob("*.pt"),
+            *root.glob("ppo-integration/*/policy.pt"),
             *root.glob("*.safetensors"),
             root / "norm_stats.json",
             *(root / "recoveries").glob("*.npz"),

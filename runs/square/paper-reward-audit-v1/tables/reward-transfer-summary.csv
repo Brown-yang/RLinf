@@ -1,4 +1,6 @@
 condition,demos,endpoints,positives,tp,fp,pooled_auc,informative_scenes,within_scene_auc,bootstrap_low,bootstrap_high
+wan-interventions-action-validation,16,64,38,0,0,0.26417004048583,9,0.37037037037037035,0.14814814814814814,0.6296296296296295
+wan-interventions-time-validation,16,32,16,0,0,0.50390625,16,0.5,0.25,0.75
 historical-test,16,32,16,0,0,0.6953125,16,0.8125,0.625,1.0
 codec-validation,16,32,16,16,0,1.0,16,1.0,1.0,1.0
 sim-validation,16,32,16,16,0,1.0,16,1.0,1.0,1.0

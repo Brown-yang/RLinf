@@ -1,0 +1,1 @@
+{"rollouts": 1, "optimizer_updates": 1, "wan_calls": 2, "elapsed_seconds": 45.67723494395614, "start": "demo_243.npz", "seed": 42, "start_seed": 42, "terminal_score": 6.668148557764653e-07, "boundary_values": [0.0, 0.0, 0.0], "critic_loss": 5.773834345745854e-05}

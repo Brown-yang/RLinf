@@ -1,0 +1,78 @@
+{
+  "plan": {
+    "comparison": "updates",
+    "arm": "terminal",
+    "seed": "42",
+    "horizon": "2",
+    "repeats": "1",
+    "weight": "0",
+    "use_relation": "0",
+    "rollouts": "1",
+    "optimizer_updates": "1",
+    "planned_wan_calls": "2"
+  },
+  "commands": [
+    [
+      "/home/wy2025030152/RLinf/.venv/bin/python",
+      "-u",
+      "/home/wy2025030152/VLA-ObjectCredit/examples/embodiment/square_object_credit.py",
+      "rl",
+      "--device",
+      "cuda",
+      "--policy",
+      "/home/wy2025030152/Models/RLinf-Pi05-LIBERO-SFT",
+      "--stats",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/norm_stats.json",
+      "--resume",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/sft64.pt",
+      "--wan",
+      "/home/wy2025030152/lerobot/playground/Pretrained_models/Wan2.2-TI2V-5B",
+      "--world",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/wan64.safetensors",
+      "--reward",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/reward-aug.pt",
+      "--data",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/sft-train/starts",
+      "--weight",
+      "0",
+      "--steps",
+      "4",
+      "--seed",
+      "42",
+      "--start-seed",
+      "42",
+      "--repeats",
+      "1",
+      "--horizon",
+      "2",
+      "--epochs",
+      "1",
+      "--ppo-epochs",
+      "1",
+      "--metrics",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/ppo-integration/terminal/updates.jsonl",
+      "--output",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/ppo-integration/terminal/policy.pt"
+    ],
+    [
+      "/home/wy2025030152/RLinf/.venv/bin/python",
+      "-u",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/eval_sft.py",
+      "--checkpoint",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/ppo-integration/terminal/policy.pt",
+      "--stats",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/norm_stats.json",
+      "--output",
+      "/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/ppo-integration/terminal/eval.csv"
+    ]
+  ],
+  "sha": "67d0f2a0f8f79e67d16690bd61e64a6aa0edb53b",
+  "training": {
+    "elapsed_seconds": 57.22372265160084,
+    "exit_code": 0
+  },
+  "evaluation": {
+    "elapsed_seconds": 508.3856696393341,
+    "exit_code": 0
+  }
+}

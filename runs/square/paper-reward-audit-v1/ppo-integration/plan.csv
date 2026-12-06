@@ -1,0 +1,9 @@
+comparison,arm,seed,horizon,repeats,weight,use_relation,rollouts,optimizer_updates,planned_wan_calls
+updates,terminal,42,2,1,0,0,1,1,2
+calls,terminal,42,2,1,0,0,5,5,10
+updates,relation,42,2,1,0,1,1,1,2
+calls,relation,42,2,1,0,1,5,5,10
+updates,credit,42,2,1,0.5,0,1,1,5
+calls,credit,42,2,1,0.5,0,2,2,10
+updates,full,42,2,1,0.5,1,1,1,5
+calls,full,42,2,1,0.5,1,2,2,10
