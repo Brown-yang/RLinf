@@ -1,0 +1,10 @@
+policy,outcome,numerator,denominator,rate,lower_95,upper_95
+sft,finished,NA,0,NA,NA,NA
+sft,deviated,NA,0,NA,NA,NA
+sft,recovered,NA,0,NA,NA,NA
+terminal,finished,NA,0,NA,NA,NA
+terminal,deviated,NA,0,NA,NA,NA
+terminal,recovered,NA,0,NA,NA,NA
+full,finished,NA,0,NA,NA,NA
+full,deviated,NA,0,NA,NA,NA
+full,recovered,NA,0,NA,NA,NA

@@ -88,5 +88,35 @@
       1.1731051472452236e-06,
       0.999301552772522
     ]
+  },
+  {
+    "split": "reward_test",
+    "source": "policy",
+    "episodes": 8,
+    "n": 408,
+    "positive_fraction": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "tn": 408,
+    "fn": 0,
+    "recall": null,
+    "specificity": 1.0,
+    "average_precision": null,
+    "brier": 2.523651933904706e-07,
+    "hard_negatives": 0,
+    "informative_episodes": 0,
+    "within_scene_auc": null,
+    "cluster_interval": [
+      null,
+      null
+    ],
+    "gate": false,
+    "score_quantiles": [
+      2.1633636548834545e-10,
+      8.379795701785042e-08,
+      4.319609843150829e-07,
+      5.168140546629729e-06,
+      0.007112031802535057
+    ]
   }
 ]

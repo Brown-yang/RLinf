@@ -395,7 +395,9 @@ def train_offline(args, files):
                         ]
                     )
 
-                loss = calibration_loss(model, response, d, args.epsilon)
+                loss = calibration_loss(
+                    model, response, d, args.epsilon, geometry_only=args.geometry_only
+                )
             if not torch.isfinite(loss):
                 raise ValueError(f"Nonfinite loss at {files[index]}")
             optimizer.zero_grad()
@@ -412,12 +414,15 @@ def train_offline(args, files):
         torch.save(model.state_dict(), args.output)
 
 
-def calibration_loss(model, response, data, epsilon):
+def calibration_loss(model, response, data, epsilon, *, geometry_only=False):
     history = data["history"] / 255
     if history.shape[:2] != (2, HISTORY) or data["actions"].shape != (2, CHUNK, 7):
         raise ValueError("Expected matched offset pair with five history frames each")
     points = model.locate(history.flatten(0, 1)).detach().reshape(2, HISTORY, 3, 2)
     wanted = model.predict(points, data["actions"])[:, -1]
+    geometry = F.smooth_l1_loss(wanted, relations(data["next_xy"]))
+    if geometry_only:
+        return geometry
     base = data["base"] / 255
     with torch.no_grad():
         target = response(data["recorded"] / 255)[None]
@@ -434,7 +439,6 @@ def calibration_loss(model, response, data, epsilon):
                 mismatch(detached + offset) - mismatch(detached - offset)
             ) / (2 * epsilon)
         measured = mismatch(detached)
-    geometry = F.smooth_l1_loss(wanted, relations(data["next_xy"]))
     return geometry + measured + ((wanted - detached) * gradient).sum()
 
 
@@ -490,7 +494,12 @@ def run_rl(args, files):
         .requires_grad_(False)
     )
 
+    vla_samples = 0
+    replay_forwards = 0
+
     def draw(h, seed):
+        nonlocal vla_samples
+        vla_samples += 1
         return actor_sample(actor, h.images[-1], seed, True)
 
     def score(h):
@@ -522,6 +531,7 @@ def run_rl(args, files):
             optimizer.zero_grad()
             for t, info in enumerate(replay):
                 pred = actor(forward_inputs=info["forward_inputs"], compute_values=True)
+                replay_forwards += 1
                 base = terminal - info["prev_values"].detach().flatten()
                 advantage = (1 - args.weight) * base + args.weight * (
                     values[t + 1] - values[t]
@@ -544,6 +554,10 @@ def run_rl(args, files):
                     "rollouts": epoch + 1,
                     "optimizer_updates": (epoch + 1) * args.ppo_epochs,
                     "wan_calls": world.generation_calls,
+                    "denoising_steps": world.generation_calls * args.steps,
+                    "vla_samples": vla_samples,
+                    "ppo_replay_forwards": replay_forwards,
+                    "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(args.device) if torch.device(args.device).type == "cuda" else None,
                     "elapsed_seconds": time.monotonic() - started,
                     "start": window_path.name,
                     "seed": args.seed,
@@ -835,6 +849,8 @@ def smoke():
         ),
         dim=1,
     )
+    loss_geometry = calibration_loss(relation, None, data, 0.02, geometry_only=True)
+    assert torch.isfinite(loss_geometry)
     calibration_loss(relation, response, data, 0.02).backward()
     assert (
         torch.isfinite(relation.delta.weight.grad).all()
@@ -953,6 +969,11 @@ def main():
     parser.add_argument("--part-body", default="SquareNut_main")
     parser.add_argument("--target-body", default="peg1")
     parser.add_argument("--ppo-epochs", type=int, default=2)
+    parser.add_argument(
+        "--geometry-only",
+        action="store_true",
+        help="Fit only the geometric term during response calibration",
+    )
     parser.add_argument("--epsilon", type=float, default=0.02)
     args = parser.parse_args()
     if args.stage == "smoke":

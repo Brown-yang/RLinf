@@ -1,0 +1,240 @@
+# Copyright 2026 The RLinf Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Build checkpoint-level tables and interval-aware action judgments from atomic records."""
+
+import csv
+import json
+import math
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import binomtest
+
+root = Path(__file__).resolve().parent
+tab = root / "tables"
+metrics = root / "metrics"
+
+
+def read(p):
+    if not p.exists():
+        return []
+    with p.open() as f:
+        return list(csv.DictReader(f))
+
+
+def table(name, header, rows):
+    p = tab / (name + ".csv")
+    with p.with_suffix(".tmp").open("w") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(rows)
+    p.with_suffix(".tmp").replace(p)
+    with p.with_suffix(".tex").open("w") as f:
+        print(
+            r"\begin{tabular}{" + "l" * len(header) + "}", r"\toprule", sep="\n", file=f
+        )
+        for row in [header, *rows]:
+            print(" & ".join(str(x).replace("_", r"\_") for x in row) + r" \\", file=f)
+        print(r"\bottomrule", r"\end{tabular}", sep="\n", file=f)
+
+
+episodes = []
+for p in sorted((metrics / "eval").glob("*/*.json")):
+    episodes.append(json.loads(p.read_text()))
+policies = sorted({r["run_id"] for r in episodes})
+field = [
+    "run_id",
+    "episodes",
+    "successes",
+    "timeouts",
+    "success_rate",
+    "lower_95",
+    "upper_95",
+    "Wan_calls",
+    "optimizer_updates",
+    "train_wall_GPU_hours",
+    "paired_delta_vs_SFT",
+    "paired_low",
+    "paired_high",
+]
+base = {r["demo"]: float(r["success"]) for r in episodes if r["run_id"] == "sft"}
+curves = []
+for mode in ("equal_updates", "equal_wan"):
+    rows = []
+    for policy in policies:
+        group = [r for r in episodes if r["run_id"] == policy]
+        if len(group) != 100:
+            continue
+        n = len(group)
+        wins = sum(r["success"] for r in group)
+        ci = binomtest(wins, n).proportion_ci()
+        calls = updates = elapsed = 0
+        if policy != "sft":
+            rec = json.loads(
+                (metrics / (policy + ".jsonl")).read_text().splitlines()[-1]
+            )
+            calls = rec["wan_calls"]
+            updates = rec["optimizer_updates"]
+            elapsed = rec["elapsed_seconds"] / 3600
+            if (mode == "equal_wan" and calls != 2650) or (
+                mode == "equal_updates" and updates != 2
+            ):
+                continue
+        delta = [
+            int(r["success"]) - base[r["demo"]] for r in group if r["demo"] in base
+        ]
+        interval = ["NA"] * 3
+        if len(delta) == n:
+            interval = [
+                np.mean(delta),
+                *np.quantile(
+                    np.random.default_rng(459).choice(delta, (4000, n)).mean(1),
+                    [0.025, 0.975],
+                ),
+            ]
+        rows.append(
+            [
+                policy,
+                n,
+                wins,
+                sum(r["timeout"] for r in group),
+                wins / n,
+                *ci,
+                calls,
+                updates,
+                elapsed,
+                *interval,
+            ]
+        )
+        if policy != "sft":
+            curves.append((policy, calls, elapsed, wins / n))
+    table("table_II_" + mode, field, rows)
+if curves:
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+    for label, c, h, s in sorted(set(curves)):
+        axes[0].scatter(c, s, label=label)
+        axes[1].scatter(h, s)
+    for ax, x in zip(axes, ["Measured Wan calls", "Shared-device training wall hours"]):
+        ax.set(xlabel=x, ylabel="Independent Square success rate", ylim=(-0.02, 1.02))
+    axes[0].legend(fontsize=6)
+    fig.tight_layout()
+    fig.savefig(root / "figures/policy-budget.png")
+    plt.close(fig)
+sim = read(metrics / "branches-sim.csv")
+raw = read(metrics / "branches-raw.csv")
+full = read(metrics / "branches-full.csv")
+rows = []
+boundaries = []
+for p in sorted((root / "boundaries").glob("demo_*.npz")):
+    if ".tmp." in p.name:
+        continue
+    with np.load(p) as z:
+        k = int(z["before"])
+        succ = int(z["success"])
+        terminal = float(z["terminal_score"] - z["critic"])
+        d = z["distance"]
+        j = k // 8
+        boundaries.append(
+            {
+                "demo": p.stem,
+                "artifact": p.relative_to(root).as_posix(),
+                "step": k,
+                "deadline": 400,
+                "episode_seed": int(z["episode_seed"]),
+                "terminal_success": succ,
+                "xy_distance_before": float(d[j]),
+                "xy_distance_after": float(d[j + 1]),
+                "later_min_xy_distance": float(min(d[j + 1 :])),
+            }
+        )
+
+    def groups(data):
+        return [
+            [
+                float(r["value"])
+                for r in data
+                if r["demo"] == p.stem and int(r["side"]) == s
+            ]
+            for s in (0, 1)
+        ]
+
+    x, y = groups(sim)
+    if min(len(x), len(y)) != 32:
+        continue
+    pre, post = np.mean(x), np.mean(y)
+    delta = post - pre
+    ca, cb = [
+        binomtest(int(sum(v)), len(v)).proportion_ci(method="wilson") for v in (x, y)
+    ]
+    lo = delta - math.hypot(post - cb.low, ca.high - pre)
+    hi = delta + math.hypot(cb.high - post, pre - ca.low)
+    status = "uncertain" if lo <= 0 <= hi else ("positive" if delta > 0 else "negative")
+    for method, data in [
+        ("terminal-minus-SFT-critic", None),
+        ("raw", raw),
+        ("full", full),
+    ]:
+        if data is None:
+            est = terminal
+        else:
+            a, b = groups(data)
+            if not a or not b:
+                continue
+            est = np.mean(b) - np.mean(a)
+        rows.append(
+            [
+                p.stem,
+                k,
+                method,
+                len(x),
+                int(sum(x)),
+                len(y),
+                int(sum(y)),
+                delta,
+                lo,
+                hi,
+                status,
+                est,
+                int(np.sign(est)),
+                succ,
+            ]
+        )
+with (root / "manifests/boundaries.jsonl").open("w") as f:
+    for rec in boundaries:
+        print(json.dumps(rec), file=f)
+table(
+    "table_I",
+    [
+        "demo",
+        "step",
+        "method",
+        "before_n",
+        "before_wins",
+        "after_n",
+        "after_wins",
+        "reference_delta",
+        "reference_low",
+        "reference_high",
+        "reference_label",
+        "estimate",
+        "sign",
+        "episode_success",
+    ],
+    rows,
+)
+iv = read(tab / "table_IV.csv")
+if iv:
+    table("table_IV", list(iv[0]), [list(r.values()) for r in iv])
