@@ -35,6 +35,7 @@ root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
 parser.add_argument("--world", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument("--split", choices=["validation", "test"], default="validation")
 args = parser.parse_args()
 cfg = wan_config(
     SimpleNamespace(
@@ -59,7 +60,7 @@ with torch.inference_mode(), args.output.open("x") as out:
             "imagined_change",
         ]
     )
-    for i, p in enumerate(sorted((root / "validation-action-pairs").glob("*.npz"))):
+    for i, p in enumerate(sorted((root / f"{args.split}-action-pairs").glob("*.npz"))):
         with np.load(p) as z:
             h = History(
                 torch.as_tensor(z["history"], device="cuda").float() / 255,

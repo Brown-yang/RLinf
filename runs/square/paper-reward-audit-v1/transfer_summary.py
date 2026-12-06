@@ -22,6 +22,20 @@ from metrics import roc_auc_score
 
 root = Path(__file__).resolve().parent
 sources = [
+    (
+        "wan-interventions-action-validation",
+        "wan-action-transfer.csv",
+        64,
+        "success",
+        "imagined_score",
+    ),
+    (
+        "wan-interventions-time-validation",
+        "wan-action-val.csv",
+        32,
+        "label",
+        "imagined_score",
+    ),
     ("historical-test", "imagined-scores.csv", 32, "label", "imagined_score"),
     ("codec-validation", "codec-validation.csv", 32, "label", "decoded_score"),
     ("sim-validation", "codec-validation.csv", 32, "label", "observed_score"),

@@ -14,6 +14,7 @@
 
 """Replay alternative action chunks after the same observed four-command prefix."""
 
+import argparse
 import csv
 from pathlib import Path
 
@@ -24,13 +25,20 @@ from examples.embodiment.square_object_credit import square_env, square_frame
 
 root = Path(__file__).resolve().parent
 data = root.parent / "square_d0.hdf5"
-out = root / "validation-action-pairs"
+parser = argparse.ArgumentParser()
+parser.add_argument("--split", choices=["val", "train", "test"], default="val")
+args = parser.parse_args()
+prefix = {"val": "validation", "train": "training", "test": "test"}[args.split]
+out = root / f"{prefix}-action-pairs"
+windows = root / "training-action-windows"
+if args.split == "train":
+    windows.mkdir(exist_ok=True)
 out.mkdir(exist_ok=True)
 env = square_env(str(data))
-with h5py.File(data) as h, (root / "validation-action-labels.csv").open("w") as f:
+with h5py.File(data) as h, (root / f"{prefix}-action-labels.csv").open("w") as f:
     writer = csv.writer(f, lineterminator="\n")
     writer.writerow(["demo", "start", "arm", "success"])
-    for p in sorted((root / "val").glob("*.npz")):
+    for p in sorted((root / args.split).glob("*.npz")):
         with np.load(p) as sample:
             hits = sample["idx"][sample["labels"]]
         if not len(hits):
@@ -66,6 +74,14 @@ with h5py.File(data) as h, (root / "validation-action-labels.csv").open("w") as 
                 np.testing.assert_allclose(frames, history, rtol=0, atol=1)
             for cmd in action[4:]:
                 env.step(cmd)
+                if args.split == "train":
+                    frames.append(square_frame(env).transpose(2, 0, 1).copy())
+            if args.split == "train":
+                np.savez_compressed(
+                    windows / f"{p.stem}-{arm}.npz",
+                    images=np.stack(frames),
+                    commands=action,
+                )
             cmds.append(action[4:])
             targets.append(square_frame(env).transpose(2, 0, 1).copy())
             labels.append(int(env.is_success()["task"]))
