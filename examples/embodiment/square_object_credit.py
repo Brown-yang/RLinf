@@ -557,7 +557,11 @@ def run_rl(args, files):
                     "denoising_steps": world.generation_calls * args.steps,
                     "vla_samples": vla_samples,
                     "ppo_replay_forwards": replay_forwards,
-                    "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(args.device) if torch.device(args.device).type == "cuda" else None,
+                    "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(
+                        args.device
+                    )
+                    if torch.device(args.device).type == "cuda"
+                    else None,
                     "elapsed_seconds": time.monotonic() - started,
                     "start": window_path.name,
                     "seed": args.seed,

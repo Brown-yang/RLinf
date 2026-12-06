@@ -238,3 +238,106 @@ table(
 iv = read(tab / "table_IV.csv")
 if iv:
     table("table_IV", list(iv[0]), [list(r.values()) for r in iv])
+
+
+def measured(split, family):
+    directory = metrics / f"{family}-{split}"
+    return [row for path in sorted(directory.glob("*.csv")) for row in read(path)]
+
+
+def clustered(values):
+    """Bootstrap equally weighted held-out demonstration means."""
+    averages = np.array([np.mean(v) for _, v in sorted(values.items())])
+    draws = np.random.default_rng(919509).choice(averages, (2000, len(averages)))
+    lo, hi = np.quantile(draws.mean(1), [0.025, 0.975])
+    return [len(averages), averages.mean(), lo, hi]
+
+
+test_names = set(
+    json.loads((root / "manifests/splits.json").read_text())["reward_test"]
+)
+images = measured("reward_test", "image")
+responses = measured("reward_test", "response")
+dev = [r for r in measured("development", "response") if r["method"] == "raw"]
+threshold = None
+if {r["demo"] for r in dev} == set(
+    json.loads((root / "manifests/splits.json").read_text())["development"]
+) and len(dev) == 64:
+    threshold = float(np.quantile([float(r["ref_norm"]) for r in dev], 0.1))
+summary = []
+for arm in sorted({r["method"] for r in images + responses}):
+    for frame in ("all-eight", "endpoint"):
+        group = [
+            r
+            for r in images
+            if r["method"] == arm and (frame == "all-eight" or r["step"] == "8")
+        ]
+        if {r["demo"] for r in group} != test_names or len(group) != len(
+            test_names
+        ) * 3 * (8 if frame == "all-eight" else 1):
+            continue
+        for metric in ("hand_mae", "peg_mae", "pixel_mae"):
+            values = {
+                name: [float(r[metric]) for r in group if r["demo"] == name]
+                for name in test_names
+            }
+            summary.append(
+                [arm, frame, "all", metric, len(group), "NA", *clustered(values)]
+            )
+    pairs = [r for r in responses if r["method"] == arm]
+    if {r["demo"] for r in pairs} != test_names or len(pairs) != len(test_names) * 2:
+        continue
+    for amp in ("all", "0.25", "0.45"):
+        group = [
+            r for r in pairs if amp == "all" or float(r["amplitude"]) == float(amp)
+        ]
+        for metric in (
+            "smooth_l1",
+            "magnitude_error",
+            "direction_agreement",
+            "near_zero_fraction",
+        ):
+            values = {}
+            for r in group:
+                if metric in ("direction_agreement", "near_zero_fraction"):
+                    if threshold is None:
+                        continue
+                    near = float(r["ref_norm"]) <= threshold
+                    if metric == "direction_agreement" and near:
+                        continue
+                    value = (
+                        float(r["dot"]) > 0 if metric == "direction_agreement" else near
+                    )
+                else:
+                    value = float(r[metric])
+                values.setdefault(r["demo"], []).append(value)
+            if values:
+                summary.append(
+                    [
+                        arm,
+                        "paired-response",
+                        amp,
+                        metric,
+                        sum(map(len, values.values())),
+                        threshold
+                        if metric in ("direction_agreement", "near_zero_fraction")
+                        else "NA",
+                        *clustered(values),
+                    ]
+                )
+table(
+    "table_III",
+    [
+        "run_id",
+        "readout",
+        "amplitude",
+        "metric",
+        "observations",
+        "development_near_zero_cutoff",
+        "independent_demos",
+        "mean",
+        "cluster_low",
+        "cluster_high",
+    ],
+    summary,
+)

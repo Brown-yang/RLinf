@@ -73,3 +73,15 @@ with (out / "pair_manifest.csv").open("w") as f:
                     )
                     w.writeheader()
                 w.writerow({"pair_id": p.stem, **row})
+
+for split in ["development", "reward_test"]:
+    for family in ["response", "image"]:
+        files = sorted((root / "metrics" / f"{family}-{split}").glob("*.csv"))
+        if files:
+            with (out / f"{family}-{split}.csv").open("w") as dest:
+                for index, path in enumerate(files):
+                    with path.open() as src:
+                        header = next(src)
+                        if index == 0:
+                            dest.write(header)
+                        dest.writelines(src)
