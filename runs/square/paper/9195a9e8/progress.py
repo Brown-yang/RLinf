@@ -85,3 +85,7 @@ for split in ["development", "reward_test"]:
                         if index == 0:
                             dest.write(header)
                         dest.writelines(src)
+for figure in ["credit-scatter.png", "policy-budget.png"]:
+    path = root / "figures" / figure
+    if path.exists():
+        copyfile(path, out / figure)

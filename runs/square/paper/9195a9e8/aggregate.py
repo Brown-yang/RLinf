@@ -341,3 +341,116 @@ table(
     ],
     summary,
 )
+
+# Each natural trajectory contributes a single preregistered boundary.
+credit = read(tab / "table_I.csv")
+stats = []
+for arm in sorted({r["method"] for r in credit}):
+    g = [r for r in credit if r["method"] == arm]
+    pos = [r for r in g if r["reference_label"] == "positive"]
+    neg = [r for r in g if r["reference_label"] == "negative"]
+    recovered = [r for r in neg if int(r["episode_success"])]
+
+    def signs(records, sign):
+        return sum(int(r["sign"]) == sign for r in records)
+
+    stats.append(
+        [
+            arm,
+            len(g),
+            len(g) - len(pos) - len(neg),
+            len(neg),
+            signs(neg, -1),
+            signs(neg, 1),
+            signs(neg, 0),
+            len(pos),
+            signs(pos, 1),
+            signs(pos, -1),
+            signs(pos, 0),
+            len(recovered),
+            len(recovered) - signs(recovered, -1),
+        ]
+    )
+table(
+    "table_I_counts",
+    [
+        "method",
+        "reference_complete_n",
+        "uncertain_n",
+        "negative_n",
+        "negative_correct",
+        "negative_as_positive",
+        "negative_as_zero",
+        "positive_n",
+        "positive_correct",
+        "positive_as_negative",
+        "positive_as_zero",
+        "negative_then_success_n",
+        "negative_then_success_errors",
+    ],
+    stats,
+)
+if credit:
+    fig, ax = plt.subplots()
+    for method in sorted({r["method"] for r in credit}):
+        g = [r for r in credit if r["method"] == method]
+        ax.scatter(
+            [float(r["reference_delta"]) for r in g],
+            [float(r["estimate"]) for r in g],
+            label=method,
+            alpha=0.7,
+        )
+    ax.axhline(0, color="gray", lw=0.5)
+    ax.axvline(0, color="gray", lw=0.5)
+    ax.set(
+        xlabel="Simulator success probability change", ylabel="Estimated action credit"
+    )
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(root / "figures/credit-scatter.png")
+    plt.close(fig)
+
+for mode in ("equal_updates", "equal_wan"):
+    records = read(tab / f"table_II_{mode}.csv")
+    arms = {r["run_id"].rsplit("-s", 1)[0] for r in records if r["run_id"] != "sft"}
+    result = []
+    for arm in sorted(arms):
+        ids = [f"{arm}-s{seed}" for seed in (11, 23, 37)]
+        if (
+            not all(i in {r["run_id"] for r in records} for i in ids)
+            or len(base) != 100
+        ):
+            continue
+        layouts = sorted(base)
+        outcomes = {(r["run_id"], r["demo"]): float(r["success"]) for r in episodes}
+        rates = np.array([[outcomes[i, d] for d in layouts] for i in ids])
+        deltas = rates - np.array([base[d] for d in layouts])
+        rng = np.random.default_rng(11409)
+        seed_idx = rng.integers(3, size=(4000, 3, 1))
+        layout_idx = rng.integers(100, size=(4000, 1, 100))
+        bounds = np.quantile(deltas[seed_idx, layout_idx].mean((1, 2)), [0.025, 0.975])
+        result.append(
+            [
+                arm,
+                3,
+                100,
+                rates.mean(),
+                rates.mean(1).std(ddof=1),
+                deltas.mean(),
+                *bounds,
+            ]
+        )
+    table(
+        "table_II_three_seeds_" + mode,
+        [
+            "method",
+            "training_seeds",
+            "shared_layouts",
+            "success_rate",
+            "seed_sd",
+            "paired_delta_vs_SFT",
+            "crossed_bootstrap_low",
+            "crossed_bootstrap_high",
+        ],
+        result,
+    )
