@@ -1,0 +1,2 @@
+checked_at,endpoint,repo,revision,file,authenticated_token_present,http_status,error_code,video_bytes,new_training_windows
+2026-12-06T22:39:44+08:00,https://hf-mirror.com,cvml-nus/assembly101,main,recordings/nusar-2021_action_both_9011-a01_9011_user_id_2021-02-01_153724/C10095_rgb.mp4,true,401,GatedRepo,0,0
