@@ -1,0 +1,11 @@
+# Square reward and state-restoration experiments
+
+Starting revision 1e12b748, single NVIDIA A100 80 GB, MimicGen Square_D0. The standalone numbered paper checklist was absent on December 6. Sample sizes and budgets below were selected from the instructions supplied in the conversation. Experiments were executed with an AI assistant.
+
+The historical scorer predicts success on every held-out window frame (962 observations, 6 positives). Deduplication by demonstration and frame yields 612 observations, 6 positives and ROC-AUC 0.319. The 22 observations restricted to successes and the preceding eight steps yield ROC-AUC 0.396. See historical-scores.csv.
+
+We split 96 previously unused demonstrations (64 train, 16 validation, 16 test, seed 20261206), rendered every twelfth state plus the final 32 states, and included the observation after executing the final action. Labels use simulator nut placement and gripper clearance. We selected the image classifier checkpoint on validation near-completion ROC-AUC across 600 optimizer updates. On 697 test observations including 94 successes, near-completion ROC-AUC was 0.99975. The validation-selected threshold detected 86 of 94 successful frames and misclassified 0 of 128 eight-step pre-success frames. Under controlled geometry interventions (nut displaced 6 cm, gripper fixed), 27 of 64 failed placements were classified as successful. This candidate was withheld from PPO. See split.json, per-frame CSVs and test-operating-point.json.
+
+Restoring the scene XML and initial state, then re-executing the action prefix to restore controller history, produced identical state sequences, endpoint pixels and success flags for two held-out demonstration suffixes (demo_137 and demo_684).
+
+Server artifacts are stored beside the scripts. Start export.sh before train.sh. Run challenge.sh to check off-peg states; augment.sh and refit.sh prepare and fit an augmented candidate. eval_sft.sh evaluates the historical SFT on twelve distinct initial states for 400 steps. prepare_sft.sh fits a larger SFT starting policy; relations.sh uses nested 4- and 64-demonstration training sets. The real_trials.py command prepares a paired layout plan and records only observed outcomes. The 12 planned layouts currently contain zero physical trials.

@@ -1,0 +1,26 @@
+{
+  "validation_threshold": 0.57729,
+  "test_demos": 16,
+  "metrics_names": [
+    "near_auc",
+    "sensitivity",
+    "near_false_positive_rate"
+  ],
+  "estimates": [
+    0.999750664893617,
+    0.9148936170212766,
+    0.0
+  ],
+  "bootstrap95": [
+    [
+      0.9990447981232783,
+      0.839622641509434,
+      0.0
+    ],
+    [
+      1.0,
+      0.9787234042553191,
+      0.0
+    ]
+  ]
+}
