@@ -18,6 +18,7 @@ import csv
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import binomtest
 
 base = Path(__file__).resolve().parent
 out = base / "tables"
@@ -87,6 +88,7 @@ rows = []
 for ckpt, path in [
     ("Historical SFT", base / "historical-sft-eval.csv"),
     ("64-demo SFT", base / "sft64-eval.csv"),
+    ("64-demo SFT, four epochs", base / "sft64-epoch4-eval.csv"),
 ]:
     data = read(path)
     for seed in sorted({r["seed"] for r in data}):
@@ -124,6 +126,14 @@ for arm in ["raw", "full"]:
                 ]
                 n.extend(map(len, vals))
                 if all(len(v) == 8 for v in vals):
+                    if key == "success":
+                        intervals = [
+                            binomtest(int(sum(v)), len(v)).proportion_ci(0.975)
+                            for v in vals
+                        ]
+                        # Simultaneous exact intervals give a conservative 95% delta interval.
+                        lo = intervals[1].low - intervals[0].high
+                        hi = intervals[1].high - intervals[0].low
                     est.append(np.mean(vals[1]) - np.mean(vals[0]))
             if len(est) == 2:
                 rows.append(
@@ -132,7 +142,9 @@ for arm in ["raw", "full"]:
                         demo,
                         kind,
                         *n,
-                        *[f"{v:.6f}" for v in est],
+                        *[f"{v:.6g}" for v in est],
+                        f"{lo:.4f}",
+                        f"{hi:.4f}",
                         (
                             "tie"
                             if est[0] == 0
@@ -152,6 +164,8 @@ write(
         "Wan after",
         "Sim delta",
         "Wan delta",
+        "Sim CI low",
+        "Sim CI high",
         "Sign match",
     ],
     rows,
