@@ -1,1 +1,5 @@
 demo,step,method,before_n,before_wins,after_n,after_wins,reference_delta,reference_low,reference_high,reference_label,estimate,sign,episode_success
+demo_626,264,terminal-minus-SFT-critic,32,0,32,0,0.0,-0.1071791982550706,0.1071791982550706,uncertain,0.09363865331350452,1,0
+demo_626,264,raw,32,0,32,0,0.0,-0.1071791982550706,0.1071791982550706,uncertain,-1.742415479261128e-09,-1,0
+demo_916,344,terminal-minus-SFT-critic,32,0,32,0,0.0,-0.1071791982550706,0.1071791982550706,uncertain,0.032055281588441176,1,0
+demo_916,344,raw,32,0,32,0,0.0,-0.1071791982550706,0.1071791982550706,uncertain,3.4876617149848244e-08,1,0
