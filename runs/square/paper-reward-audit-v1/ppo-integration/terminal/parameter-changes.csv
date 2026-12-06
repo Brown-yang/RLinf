@@ -1,0 +1,11 @@
+parameter,max_abs_change,changed_elements,elements
+action_out_proj.bias,1.000426709651947e-05,32,32
+action_out_proj.weight,1.0013580322265625e-05,32768,32768
+value_head.mlp.0.bias,9.99977874016622e-06,598,1024
+value_head.mlp.0.weight,1.0013580322265625e-05,1048573,1048576
+value_head.mlp.2.bias,9.999756912293378e-06,302,512
+value_head.mlp.2.weight,1.004338264465332e-05,524288,524288
+value_head.mlp.4.bias,9.999779649660923e-06,157,256
+value_head.mlp.4.weight,1.004338264465332e-05,131072,131072
+value_head.mlp.6.bias,9.999986104958225e-06,1,1
+value_head.mlp.6.weight,1.0006129741668701e-05,256,256
