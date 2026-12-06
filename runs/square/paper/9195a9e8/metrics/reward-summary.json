@@ -1,0 +1,92 @@
+[
+  {
+    "split": "development",
+    "source": "expert",
+    "episodes": 32,
+    "n": 4948,
+    "positive_fraction": 0.03334680679062248,
+    "tp": 143,
+    "fp": 0,
+    "tn": 4783,
+    "fn": 22,
+    "recall": 0.8666666666666667,
+    "specificity": 1.0,
+    "average_precision": 0.9959991296270778,
+    "brier": 0.0016076512805876261,
+    "hard_negatives": 1305,
+    "informative_episodes": 32,
+    "within_scene_auc": 0.9997783687943262,
+    "cluster_interval": [
+      0.9993351063829787,
+      1.0
+    ],
+    "gate": true,
+    "score_quantiles": [
+      9.006507945599876e-17,
+      1.0949433892903926e-07,
+      3.691340282330202e-07,
+      9.197686807738137e-07,
+      0.9995666146278381
+    ]
+  },
+  {
+    "split": "development",
+    "source": "policy",
+    "episodes": 8,
+    "n": 408,
+    "positive_fraction": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "tn": 408,
+    "fn": 0,
+    "recall": null,
+    "specificity": 1.0,
+    "average_precision": null,
+    "brier": 4.353856740949743e-06,
+    "hard_negatives": 0,
+    "informative_episodes": 0,
+    "within_scene_auc": null,
+    "cluster_interval": [
+      null,
+      null
+    ],
+    "gate": false,
+    "score_quantiles": [
+      2.2006016800468764e-11,
+      2.830316745416894e-07,
+      1.4156674978949013e-06,
+      8.850642188917845e-06,
+      0.020913515239953995
+    ]
+  },
+  {
+    "split": "reward_test",
+    "source": "expert",
+    "episodes": 32,
+    "n": 4909,
+    "positive_fraction": 0.03340802607455694,
+    "tp": 136,
+    "fp": 0,
+    "tn": 4745,
+    "fn": 28,
+    "recall": 0.8292682926829268,
+    "specificity": 1.0,
+    "average_precision": 0.9979387478047522,
+    "brier": 0.0012567366247141188,
+    "hard_negatives": 1262,
+    "informative_episodes": 32,
+    "within_scene_auc": 1.0,
+    "cluster_interval": [
+      1.0,
+      1.0
+    ],
+    "gate": true,
+    "score_quantiles": [
+      9.264939021296143e-17,
+      1.0318891696670107e-07,
+      3.587358321510692e-07,
+      1.1731051472452236e-06,
+      0.999301552772522
+    ]
+  }
+]

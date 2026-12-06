@@ -1,0 +1,25 @@
+protocol: square-9195a9e8-v1
+base_revision: 9195a9e8
+task: Insert the square into the stick
+camera: agentview-256RGB
+commands: normalized OSC seven channels
+chunk_steps: 8
+deadline_steps: 400
+success: simulator task flag at deadline or environment termination
+training_seeds: [11, 23, 37]
+split_seed: 919509
+robot_demos: [20, 100]
+evaluation_layouts: 100
+reward: frozen reward-aug.pt
+threshold: 0.8988881707191467
+audit_sampling: all expert states including post-final action; policy every eighth step and terminal; summarize sources separately
+hard_negative: unsuccessful with absolute x and y peg offsets below 0.03 m
+reward_gate: observed expert within-demo seated vs aligned-negative mean AUROC at least 0.80 and lower 95 percent demonstration bootstrap bound above 0.50; report policy samples and generated transfer separately
+reward_reference: thresholds and operating point fixed using preprotocol development evidence
+credit: {policy_mode: train, branch_pairs: 100, sim_repetitions: 32, model_repetitions: 1, ci: Newcombe, adaptive_resampling: false}
+ppo: {horizon: 50, repeats: 1, diffusion_steps: 4, fixed_outer_updates: 2, inner_updates: 1, equal_wan_calls: 2650, initial_distribution: common demonstration initial states}
+web_shuffle_seed: 67231
+calibration_seed: 345934
+simulation_seed: 449001
+imagination_seed: 774001
+main_displacement_metric: coordinate MAE averaged over all eight generated frames using shared fixed measurement

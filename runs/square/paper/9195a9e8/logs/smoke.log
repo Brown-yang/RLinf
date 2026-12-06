@@ -1,0 +1,4 @@
+web epoch=1 mean_loss=0.103874
+robot epoch=1 mean_loss=0.184367
+reward epoch=1 mean_loss=0.687456
+PASS: action/frame alignment, branch isolation, relative motion, response gradient, signed credit, offline fitting

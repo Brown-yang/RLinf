@@ -1,0 +1,11 @@
+41fc24bce0f88343099c0b1b5bf6eee08cbc35851e71276d4509a01c9b75481c  /home/wy2025030152/VLA-ObjectCredit/runs/square/square_d0.hdf5
+4616e4c1966a5fb063b442ea5d69857f45e873222d839b794634d87d252ab9e7  /home/wy2025030152/Models/RLinf-Pi05-LIBERO-SFT/model.safetensors
+8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6  /home/wy2025030152/.cache/openpi/paligemma_tokenizer.model
+720b06c4ade5e87c1246bba8ac95b664c638749cd9b102cf84d823bb44c026a1  /home/wy2025030152/lerobot/playground/Pretrained_models/Wan2.2-TI2V-5B/diffusion_pytorch_model-00001-of-00003.safetensors
+09ec5ef720d8396f6cfa51fbdcbdb2327e37722afd6e89fd38f1e7e5e782c283  /home/wy2025030152/lerobot/playground/Pretrained_models/Wan2.2-TI2V-5B/diffusion_pytorch_model-00002-of-00003.safetensors
+6306f7894c345de9093ad588771c2abfaeb668a81f7a6d9a918bd26ba3568e49  /home/wy2025030152/lerobot/playground/Pretrained_models/Wan2.2-TI2V-5B/diffusion_pytorch_model-00003-of-00003.safetensors
+20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36  /home/wy2025030152/lerobot/playground/Pretrained_models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth
+5bcc338c67f418f1388e4293a9d98d560e875824b0337025dee4087ab703cdc3  /home/wy2025030152/VLA-ObjectCredit/runs/square/deps/mimicgen.tar.gz
+3b6968be2d014b349d6acbe00296fa97d46a29794926effa4935de97c6a08ac6  /home/wy2025030152/VLA-ObjectCredit/runs/square/deps/robomimic.tar.gz
+907c4e49aaab62964ab1ba968c73da315dda4bb3f3a99b5a1bdeb019577ed0b1  /home/wy2025030152/VLA-ObjectCredit/runs/square/deps/robosuite.tar.gz
+71f9a3d813cde121179f4fa290ca4ebeda605d423fa6b65ebf550f7800983926  /home/wy2025030152/VLA-ObjectCredit/runs/square/deps/task-zoo.tar.gz
