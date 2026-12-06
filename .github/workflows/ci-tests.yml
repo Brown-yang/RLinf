@@ -116,6 +116,7 @@ jobs:
               - 'rlinf/runners/async_weight_sync_mixin.py'
               - 'rlinf/runners/*reward*.py'
               - 'examples/embodiment/*'
+              - 'runs/square/paper-reward-audit-v1/*.py'
               - 'examples/embodiment/config/*/**'
               # The SuperMimic CI configs build on this recipe.
               - 'examples/embodiment/config/supermimic*.yaml'

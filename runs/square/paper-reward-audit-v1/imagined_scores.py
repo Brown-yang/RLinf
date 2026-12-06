@@ -41,6 +41,7 @@ parser.add_argument(
 )
 parser.add_argument("--output", type=Path, default=base / "imagined-scores.csv")
 parser.add_argument("--split", choices=["val", "test"], default="test")
+parser.add_argument("--steps", type=int, default=4)
 args = parser.parse_args()
 score = load_weights(TerminalSuccess(), base / "reward-aug.pt").cuda().eval()
 cfg = wan_config(
@@ -50,7 +51,9 @@ cfg = wan_config(
         seed=42,
     )
 )
-world = WanTransition(WorldModelPipeline.from_config(cfg).to("cuda").eval(), None, 4)
+world = WanTransition(
+    WorldModelPipeline.from_config(cfg).to("cuda").eval(), None, args.steps
+)
 with (
     torch.inference_mode(),
     h5py.File(base.parent / "square_d0.hdf5") as sim,

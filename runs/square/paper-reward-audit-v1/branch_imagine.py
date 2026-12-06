@@ -49,9 +49,13 @@ spec = SimpleNamespace(
     world=str(base / "wan4.safetensors"),
     seed=42,
 )
+if args.arm == "full" and not (base / "wan4-sft64-calibrated.pt").is_file():
+    raise FileNotFoundError(
+        "Matched calibration checkpoint is required for the full arm"
+    )
 actor = make_actor(spec)
 rel = (
-    load_weights(RelationTransition(), base / "robot-64-calibrated.pt").cuda().eval()
+    load_weights(RelationTransition(), base / "wan4-sft64-calibrated.pt").cuda().eval()
     if args.arm == "full"
     else None
 )
