@@ -1,0 +1,34 @@
+{
+  "source_id": "nusar-2021_action_both_9011-a01_9011_user_id_2021-02-01_153724",
+  "video": "C10095_rgb.mp4",
+  "source_fps": 60,
+  "start": 15584,
+  "frames": 72,
+  "stride": 2,
+  "crop": [
+    470,
+    0,
+    900,
+    650
+  ],
+  "points": {
+    "hand": [
+      552,
+      293
+    ],
+    "part": [
+      474,
+      347
+    ],
+    "target": [
+      538,
+      414
+    ]
+  },
+  "landmarks": [
+    "finger bracing the tread near the red fastener",
+    "exposed forward wheel hub on black tread",
+    "round emblem on the yellow receiving vehicle body"
+  ],
+  "target_kind": "body landmark; mobile with the receiving assembly"
+}
