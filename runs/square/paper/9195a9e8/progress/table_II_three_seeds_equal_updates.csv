@@ -1,1 +1,2 @@
 method,training_seeds,shared_layouts,success_rate,seed_sd,paired_delta_vs_SFT,crossed_bootstrap_low,crossed_bootstrap_high
+raw-terminal-n2,3,100,0.0,0.0,0.0,0.0,0.0

@@ -1,4 +1,5 @@
 run_id,episodes,successes,timeouts,success_rate,lower_95,upper_95,Wan_calls,optimizer_updates,train_wall_GPU_hours,paired_delta_vs_SFT,paired_low,paired_high
 raw-terminal-n2-s11,100,0,100,0.0,0.0,0.03621669264519054,100,2,0.04764865384074963,0.0,0.0,0.0
 raw-terminal-n2-s23,100,0,100,0.0,0.0,0.03621669264519054,100,2,0.06612476050336327,0.0,0.0,0.0
+raw-terminal-n2-s37,100,0,100,0.0,0.0,0.03621669264519054,100,2,0.074502037407106,0.0,0.0,0.0
 sft,100,0,100,0.0,0.0,0.03621669264519054,0,0,0,0.0,0.0,0.0
