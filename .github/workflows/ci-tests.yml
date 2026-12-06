@@ -117,6 +117,7 @@ jobs:
               - 'rlinf/runners/*reward*.py'
               - 'examples/embodiment/*'
               - 'runs/square/paper-reward-audit-v1/*.py'
+              - 'runs/square/checklist-7da5cbff-TfHUlX/collect_pairs.py'
               - 'examples/embodiment/config/*/**'
               # The SuperMimic CI configs build on this recipe.
               - 'examples/embodiment/config/supermimic*.yaml'

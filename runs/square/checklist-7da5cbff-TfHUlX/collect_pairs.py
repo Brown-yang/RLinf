@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import argparse
+import json
 from pathlib import Path
 
 import h5py
@@ -21,6 +23,19 @@ from examples.embodiment.square_object_credit import square_env, square_frame
 
 root = Path(__file__).resolve().parent
 dataset = root.parent / "square_d0.hdf5"
+parser = argparse.ArgumentParser(
+    description="Replay paired lateral perturbations in Square"
+)
+parser.add_argument("--manifest", type=Path, help="JSON mapping from split to demo IDs")
+parser.add_argument("--split", default="test")
+parser.add_argument("--output", type=Path, default=root / "pairs")
+args = parser.parse_args()
+groups = {
+    "train": ["demo_179", "demo_795"],
+    "heldout": ["demo_684", "demo_137", "demo_551", "demo_46"],
+}
+if args.manifest:
+    groups = {args.split: json.loads(args.manifest.read_text())[args.split]}
 env = square_env(str(dataset))
 
 
@@ -46,11 +61,11 @@ def landmarks():
 
 
 with h5py.File(dataset) as data:
-    for split, ids in [("train", [179, 795]), ("heldout", [684, 137, 551, 46])]:
-        folder = root / "pairs" / split
+    for split, ids in groups.items():
+        folder = args.output / split
         folder.mkdir(exist_ok=True, parents=True)
         for idx in ids:
-            demo = data[f"data/demo_{idx}"]
+            demo = data[f"data/{idx}"]
             t = len(demo["actions"]) - 20
             pairs = []
             for sign in [-1, 1]:
@@ -68,7 +83,7 @@ with h5py.File(dataset) as data:
                     env.step(cmd)
                 pairs.append((frames, commands[:4], commands[4:], frame(), landmarks()))
             np.savez_compressed(
-                folder / f"demo_{idx}.npz",
+                folder / f"{idx}.npz",
                 **dict(
                     zip(
                         ["history", "past_commands", "actions", "recorded", "next_xy"],

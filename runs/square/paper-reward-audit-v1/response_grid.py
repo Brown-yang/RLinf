@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import argparse
 import csv
 from pathlib import Path
 from types import SimpleNamespace
@@ -30,6 +31,10 @@ from examples.embodiment.square_object_credit import (
 base = Path(__file__).resolve().parent
 old = base.parent / "baseline-preflight"
 cache = base.parent / "checklist-7da5cbff-TfHUlX/cached/heldout"
+parser = argparse.ArgumentParser()
+parser.add_argument("--cache", type=Path, default=cache)
+parser.add_argument("--output", type=Path, default=base / "response-grid.csv")
+args = parser.parse_args()
 actor = make_actor(
     SimpleNamespace(
         policy="/home/wy2025030152/Models/RLinf-Pi05-LIBERO-SFT",
@@ -38,7 +43,7 @@ actor = make_actor(
         device="cuda",
     )
 ).requires_grad_(False)
-with torch.inference_mode(), (base / "response-grid.csv").open("w") as f:
+with torch.inference_mode(), args.output.open("w") as f:
     w = csv.writer(f)
     w.writerow(["training_demos", "arm", "pair", "smooth_l1"])
     for count in (4, 64):
@@ -52,7 +57,7 @@ with torch.inference_mode(), (base / "response-grid.csv").open("w") as f:
                 .cuda()
                 .eval()
             )
-            for i, p in enumerate(sorted(cache.glob("*.npz"))):
+            for i, p in enumerate(sorted(args.cache.glob("*.npz"))):
                 with np.load(p) as z:
                     d = {k: torch.from_numpy(z[k]).cuda().float() for k in z}
                 frame = d["base"] / 255
