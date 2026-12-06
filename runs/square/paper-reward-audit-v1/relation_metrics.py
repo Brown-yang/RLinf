@@ -12,9 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +28,14 @@ from examples.embodiment.square_object_credit import (
 )
 
 base = Path(__file__).resolve().parent
-if sys.argv[1] == "subset":
+parser = argparse.ArgumentParser()
+parser.add_argument("source")
+parser.add_argument(
+    "--windows", type=Path, default=base.parent / "baseline-preflight/heldout/windows"
+)
+parser.add_argument("--output", type=Path)
+args = parser.parse_args()
+if args.source == "subset":
     names = json.loads((base / "split.json").read_text())["train"][:4]
     out = base / "low-windows"
     out.mkdir(exist_ok=True)
@@ -38,14 +45,15 @@ if sys.argv[1] == "subset":
             if not link.exists():
                 link.symlink_to(p)
 else:
-    ckpt = Path(sys.argv[1])
+    ckpt = Path(args.source)
     model = load_weights(RelationTransition(), ckpt).cuda().eval()
-    with torch.inference_mode(), ckpt.with_suffix(".csv").open("w") as out:
+    with (
+        torch.inference_mode(),
+        (args.output or ckpt.with_suffix(".csv")).open("w") as out,
+    ):
         w = csv.writer(out)
         w.writerow(["window", "step", "part_hand_mae", "part_peg_mae"])
-        for p in sorted(
-            (base.parent / "baseline-preflight/heldout/windows").glob("*.npz")
-        ):
+        for p in sorted(args.windows.glob("*.npz")):
             with np.load(p) as z:
                 xy = torch.tensor(z["xy"], device="cuda")
                 imgs = torch.tensor(z["images"][:HISTORY], device="cuda").float() / 255

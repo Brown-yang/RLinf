@@ -79,7 +79,9 @@ in MimicGen; the imagined score is a learned proxy, not simulator success.
 """
 
 import argparse
+import json
 import random
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -227,12 +229,14 @@ class TerminalSuccess(nn.Sequential):
 class WanTransition:
     def __init__(self, pipe, relation, steps):
         self.pipe, self.relation, self.steps = pipe, relation, steps
+        self.generation_calls = 0
 
     @torch.no_grad()
     def step(self, history, actions, seed):
         clip = self.pipe.generate(
             history.sample(actions), context_frames=HISTORY, steps=self.steps, seed=seed
         )
+        self.generation_calls += 1
         if len(clip) != HISTORY + CHUNK:
             raise ValueError("Unexpected Wan decoded clip length")
         frames = float_frames(clip[-CHUNK:], actions.device)
@@ -462,6 +466,10 @@ def boundary_values(states, terminal, repeats, draw, transition, score, rng):
 def run_rl(args, files):
     from wovrplus.pipelines.world_model import WorldModelPipeline
 
+    started = time.monotonic()
+    metrics_path = Path(args.metrics) if args.metrics else None
+    if metrics_path:
+        metrics_path.touch(exist_ok=False)
     actor = make_actor(args)
     pipe = (
         WorldModelPipeline.from_config(wan_config(args))
@@ -492,8 +500,10 @@ def run_rl(args, files):
         (p for p in actor.parameters() if p.requires_grad), lr=args.lr
     )
     rng = random.Random(args.seed)
+    starts = random.Random(args.start_seed) if args.start_seed is not None else rng
     for epoch in range(args.epochs):
-        with np.load(rng.choice(files), allow_pickle=False) as window:
+        window_path = starts.choice(files)
+        with np.load(window_path, allow_pickle=False) as window:
             start = History.start(
                 torch.from_numpy(window["images"][0]).to(args.device).float() / 255
             )
@@ -526,6 +536,23 @@ def run_rl(args, files):
                 ((policy_loss + 0.5 * critic_loss) / len(replay)).backward()
             torch.nn.utils.clip_grad_norm_(actor.parameters(), 1.0)
             optimizer.step()
+        if metrics_path:
+            # Scalar conversion synchronizes the final device update before timing.
+            last_critic_loss = critic_loss.detach().item()
+            with metrics_path.open("a") as stream:
+                record = {
+                    "rollouts": epoch + 1,
+                    "optimizer_updates": (epoch + 1) * args.ppo_epochs,
+                    "wan_calls": world.generation_calls,
+                    "elapsed_seconds": time.monotonic() - started,
+                    "start": window_path.name,
+                    "seed": args.seed,
+                    "start_seed": args.start_seed,
+                    "terminal_score": terminal,
+                    "boundary_values": values,
+                    "critic_loss": last_critic_loss,
+                }
+                stream.write(json.dumps(record) + "\n")
         print(
             f"update={epoch + 1} imagined_terminal_score={terminal:.4f} boundary_values={values}"
         )
@@ -778,7 +805,9 @@ def smoke():
             return sample["video"][:5] + [sample["video"][4]] * CHUNK
 
     relation = RelationTransition()
-    after = WanTransition(Replay(), relation, 2).step(history, actions, 1)
+    transition = WanTransition(Replay(), relation, 2)
+    after = transition.step(history, actions, 1)
+    assert transition.generation_calls == 1
     assert after.images.shape == history.images.shape
     torch.testing.assert_close(after.commands, actions[-4:])
     torch.testing.assert_close(history.commands, torch.zeros(4, 7))
@@ -904,6 +933,12 @@ def main():
         parser.add_argument("--" + flag)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--start-seed", type=int, help="Independent PPO initialization sampling seed"
+    )
+    parser.add_argument(
+        "--metrics", help="New JSONL file for measured PPO updates, calls and time"
+    )
     parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--steps", type=int, default=20)

@@ -1,0 +1,8 @@
+Method,Steps,Hand MAE,Peg MAE,Pairs,Response loss
+persistence,2296,0.03108,0.03121,0,--
+robot-4-scratch,2296,0.28912,0.20776,0,--
+robot-4-web,2296,0.28869,0.20781,0,--
+robot-4-calibrated,2296,0.28844,0.20761,0,--
+robot-64-scratch,2296,0.20033,0.23603,0,--
+robot-64-web,2296,0.20017,0.23582,0,--
+robot-64-calibrated,2296,0.20009,0.23501,0,--

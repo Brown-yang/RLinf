@@ -1,4 +1,5 @@
 Demos,Method,Steps,Hand MAE,Peg MAE,Pairs,Response loss
+--,Zero displacement,592,0.02868,0.03935,--,--
 4,raw,0,--,--,4,0.0003892
 4,scratch,592,0.30607,0.22913,4,0.0000714
 4,web,592,0.30567,0.22917,4,0.0000841

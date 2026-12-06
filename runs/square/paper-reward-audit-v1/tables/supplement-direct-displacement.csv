@@ -1,0 +1,6 @@
+Method,Steps,Hand MAE,Peg MAE
+persistence,2296,0.03108,0.03121
+displacement-4-scratch,2296,0.02589,0.03103
+displacement-4-web,2296,0.02589,0.03103
+displacement-64-scratch,2296,0.01594,0.01680
+displacement-64-web,2296,0.01594,0.01680

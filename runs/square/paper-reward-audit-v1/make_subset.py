@@ -14,6 +14,7 @@
 
 """Expose the predetermined training trajectories with HDF5 external links."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -22,15 +23,19 @@ import numpy as np
 
 base = Path(__file__).resolve().parent
 split = json.loads((base / "split.json").read_text())
-if not (base / "sft-train.hdf5").exists():
+parser = argparse.ArgumentParser()
+parser.add_argument("--split", choices=["train", "val", "test"], default="train")
+args = parser.parse_args()
+path = base / f"sft-{args.split}.hdf5"
+if not path.exists():
     with (
         h5py.File(base.parent / "square_d0.hdf5") as source,
-        h5py.File(base / "sft-train.hdf5", "x") as target,
+        h5py.File(path, "x") as target,
     ):
         data = target.create_group("data")
         data.attrs.update(source["data"].attrs)
-        for name in split["train"]:
+        for name in split[args.split]:
             data[name] = h5py.ExternalLink("../square_d0.hdf5", "/data/" + name)
         target.create_group("mask").create_dataset(
-            "train", data=np.array(split["train"], dtype="S")
+            args.split, data=np.array(split[args.split], dtype="S")
         )

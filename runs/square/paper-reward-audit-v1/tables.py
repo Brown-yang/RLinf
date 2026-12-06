@@ -54,6 +54,21 @@ def write(name, columns, rows):
 
 
 rows = []
+persistence = read(base / "persistence.csv")
+if persistence:
+    rows.append(
+        [
+            "--",
+            "Zero displacement",
+            len(persistence),
+            *[
+                f"{np.mean([float(r[key]) for r in persistence]):.5f}"
+                for key in ("part_hand_mae", "part_peg_mae")
+            ],
+            "--",
+            "--",
+        ]
+    )
 for count in [4, 64]:
     responses = read(base / "response-grid.csv")
     for arm in ["raw", "scratch", "web", "calibrated"]:
@@ -84,6 +99,71 @@ write(
     ["Demos", "Method", "Steps", "Hand MAE", "Peg MAE", "Pairs", "Response loss"],
     rows,
 )
+# Trajectory-level holdout collected independently of the four historical response pairs.
+motion_dir = base / "heldout-motion"
+heldout_responses = read(base / "response-holdout.csv")
+motion_rows = []
+supplement = []
+for name in [
+    "persistence",
+    "raw",
+    *[
+        f"{family}-{n}-{arm}"
+        for family, arms in [
+            ("robot", ("scratch", "web", "calibrated")),
+            ("displacement", ("scratch", "web")),
+        ]
+        for n in (4, 64)
+        for arm in arms
+    ],
+]:
+    data = read(motion_dir / (name + ".csv"))
+    if data and len({r["window"].rsplit("_", 1)[0] for r in data}) != 16:
+        continue
+    if name == "raw":
+        resp = [
+            float(r["smooth_l1"])
+            for r in heldout_responses
+            if r["training_demos"] == "4" and r["arm"] == "raw"
+        ]
+    elif name.startswith("robot-"):
+        _, count, arm = name.split("-")
+        resp = [
+            float(r["smooth_l1"])
+            for r in heldout_responses
+            if r["training_demos"] == count and r["arm"] == arm
+        ]
+    else:
+        resp = []
+    if not data and len(resp) != 16:
+        continue
+    mae = [
+        f"{np.mean([float(r[key]) for r in data]):.5f}" if data else "--"
+        for key in ("part_hand_mae", "part_peg_mae")
+    ]
+    row = [
+        name,
+        len(data),
+        *mae,
+        len(resp),
+        f"{np.mean(resp):.7f}" if len(resp) == 16 else "--",
+    ]
+    if name == "persistence" or name.startswith("displacement-"):
+        supplement.append(row[:4])
+    if not name.startswith("displacement-"):
+        motion_rows.append(row)
+if motion_rows:
+    write(
+        "table-III-16-demo-holdout",
+        ["Method", "Steps", "Hand MAE", "Peg MAE", "Pairs", "Response loss"],
+        motion_rows,
+    )
+if supplement:
+    write(
+        "supplement-direct-displacement",
+        ["Method", "Steps", "Hand MAE", "Peg MAE"],
+        supplement,
+    )
 rows = []
 for ckpt, path in [
     ("Historical SFT", base / "historical-sft-eval.csv"),
