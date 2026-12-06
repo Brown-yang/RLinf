@@ -95,7 +95,7 @@ for step in range(1, 1601):
         labels.extend(y[idx])
     loss = torch.nn.functional.binary_cross_entropy_with_logits(
         model(torch.cat(inputs).float() / 255).flatten(),
-        torch.tensor(labels, device="cuda").float(),
+        torch.as_tensor(np.asarray(labels), device="cuda").float(),
     )
     opt.zero_grad()
     loss.backward()

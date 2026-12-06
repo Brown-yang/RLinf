@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import argparse
 import csv
 import json
 import random
@@ -33,11 +34,16 @@ from examples.embodiment.square_object_credit import (
 base = Path(__file__).resolve().parent
 path = base.parent / "square_d0.hdf5"
 old = base.parent / "baseline-preflight"
+parser = argparse.ArgumentParser()
+parser.add_argument("--checkpoint", type=Path, default=old / "square_pi.pt")
+parser.add_argument("--stats", type=Path, default=old / "norm_stats.json")
+parser.add_argument("--output", type=Path, default=base / "historical-sft-eval.csv")
+args = parser.parse_args()
 actor = make_actor(
     SimpleNamespace(
         policy="/home/wy2025030152/Models/RLinf-Pi05-LIBERO-SFT",
-        stats=str(old / "norm_stats.json"),
-        resume=str(old / "square_pi.pt"),
+        stats=str(args.stats),
+        resume=str(args.checkpoint),
         device="cuda",
     )
 )
@@ -45,7 +51,7 @@ env = square_env(str(path))
 used = set(sum(json.loads((base / "split.json").read_text()).values(), [])) | {
     f"demo_{i}" for i in [179, 795, 684, 137, 551, 46]
 }
-with h5py.File(path) as f, (base / "historical-sft-eval.csv").open("w") as output:
+with h5py.File(path) as f, args.output.open("x") as output:
     w = csv.writer(output)
     w.writerow(["seed", "demo", "steps", "end_success", "ever_success"])
     ids = np.random.default_rng(707).choice(

@@ -4,7 +4,7 @@ B=runs/square/paper-reward-audit-v1
 P=/home/wy2025030152/RLinf/.venv/bin/python
 S=examples/embodiment/square_object_credit.py
 export PYTHONPATH="$PWD" OMP_NUM_THREADS=4
-while [[ ! -s "$B/train-stats.json" ]]; do tmux has-session -t '=square_sft64_v1' 2>/dev/null || exit 1; sleep 5; done
+while [[ ! -s "$B/norm_stats.json" ]]; do tmux has-session -t '=square_sft64_v1' 2>/dev/null || exit 1; sleep 5; done
 "$P" "$B/relation_metrics.py" subset
 for arm in scratch web; do
   for count in 4 64; do

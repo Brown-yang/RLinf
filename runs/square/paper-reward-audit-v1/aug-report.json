@@ -1,0 +1,18 @@
+{
+  "test-natural": {
+    "threshold": 0.8988881707191467,
+    "auc": 0.9964261968085106,
+    "positive": 94,
+    "negative": 128,
+    "tp": 73,
+    "fp": 0
+  },
+  "fresh-intervention": {
+    "threshold": 0.8988881707191467,
+    "auc": 0.99169921875,
+    "positive": 16,
+    "negative": 128,
+    "tp": 12,
+    "fp": 2
+  }
+}
