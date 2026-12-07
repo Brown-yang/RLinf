@@ -55,7 +55,6 @@ def main():
 
 
 def measure(args):
-
     actor = make_actor(
         SimpleNamespace(
             policy="/home/wy2025030152/Models/RLinf-Pi05-LIBERO-SFT",

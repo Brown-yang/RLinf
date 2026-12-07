@@ -34,6 +34,74 @@ def get(split, arm):
     return items
 
 
+def paired_intervals():
+    """Compare methods while resampling entire demonstrations across all seeds."""
+    with (out / "response_pairs.csv").open() as f:
+        records = list(csv.DictReader(f))
+    with (out / "response_intervals.csv").open("w") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(
+            [
+                "size",
+                "method",
+                "baseline",
+                "metric",
+                "seeds",
+                "pairs",
+                "demos",
+                "demo_weighted_mean",
+                "baseline_mean",
+                "paired_delta",
+                "low95",
+                "high95",
+            ]
+        )
+        for size in ("low", "high"):
+            rows = [r for r in records if r["size"] == size]
+            seeds = sorted({r["seed"] for r in rows})
+            if len(seeds) != 3:
+                continue
+            for metric in ("direction_correct", "magnitude_abs_error"):
+                scores = {}
+                for r in rows:
+                    if r[metric] != "":
+                        scores.setdefault((r["method"], r["demo"]), []).append(
+                            float(r[metric])
+                        )
+                demos = sorted({key[1] for key in scores})
+                n = len({r["pair"] for r in rows if r[metric] != ""})
+                idx = np.random.default_rng(919509).integers(
+                    len(demos), size=(2000, len(demos))
+                )
+                for method, baseline in (
+                    ("geometry", "raw"),
+                    ("response", "geometry"),
+                    ("response", "raw"),
+                ):
+                    a, b = [
+                        np.array([np.mean(scores[m, d]) for d in demos])
+                        for m in (method, baseline)
+                    ]
+                    diff = a - b
+                    lo, hi = np.quantile(diff[idx].mean(axis=1), [0.025, 0.975])
+                    w.writerow(
+                        [
+                            size,
+                            method,
+                            baseline,
+                            metric,
+                            len(seeds),
+                            n,
+                            len(demos),
+                            a.mean(),
+                            b.mean(),
+                            diff.mean(),
+                            lo,
+                            hi,
+                        ]
+                    )
+
+
 def main():
     dev = get("development", "raw")
     raw = get("reward_test", "raw")
@@ -160,3 +228,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    paired_intervals()
