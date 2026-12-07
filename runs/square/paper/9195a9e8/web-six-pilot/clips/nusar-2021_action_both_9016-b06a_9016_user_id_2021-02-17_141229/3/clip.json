@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229",
+  "action": "position dump bed",
+  "annotation_id": "0049944",
+  "annotation_30fps": [
+    3258,
+    3316
+  ],
+  "start": 6516,
+  "frames": 45,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    600,
+    47,
+    640,
+    440
+  ],
+  "points": {
+    "hand": [
+      234,
+      259
+    ],
+    "part": [
+      338,
+      199
+    ],
+    "target": [
+      390,
+      203
+    ]
+  }
+}

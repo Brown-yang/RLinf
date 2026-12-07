@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715",
+  "action": "position cabin",
+  "annotation_id": "0215657",
+  "annotation_30fps": [
+    3331,
+    3404
+  ],
+  "start": 6662,
+  "frames": 45,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    300,
+    0,
+    1200,
+    900
+  ],
+  "points": {
+    "hand": [
+      828,
+      250
+    ],
+    "part": [
+      860,
+      290
+    ],
+    "target": [
+      714,
+      310
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "source_id": "nusar-2021_action_both_9011-a01_9011_user_id_2021-02-01_153724",
+  "video": "C10095_rgb.mp4",
+  "source_fps": 60,
+  "start": 15364,
+  "frames": 60,
+  "stride": 2,
+  "crop": [
+    470,
+    0,
+    900,
+    650
+  ],
+  "points": {
+    "hand": [
+      490,
+      361
+    ],
+    "part": [
+      490,
+      294
+    ],
+    "target": [
+      517,
+      406
+    ]
+  },
+  "landmarks": [
+    "working fingertip",
+    "exposed wheel hub on the tread",
+    "round emblem on the receiving vehicle body"
+  ],
+  "target_kind": "body landmark; mobile with the receiving assembly"
+}

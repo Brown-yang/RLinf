@@ -1,0 +1,2 @@
+1793b085ea67828be61ca0790bee8698525d75fb193272b592b8efe00ed67d0b  checkpoints/ordered.pt
+38959e5acabe251f61537cad2502103c6687eb24bcce58f759934ff897168dd2  checkpoints/shuffled.pt

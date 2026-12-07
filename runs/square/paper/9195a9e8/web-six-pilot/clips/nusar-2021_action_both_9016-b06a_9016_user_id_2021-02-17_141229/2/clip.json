@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229",
+  "action": "position tilter",
+  "annotation_id": "0049860",
+  "annotation_30fps": [
+    2940,
+    2979
+  ],
+  "start": 5896,
+  "frames": 32,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    584,
+    57,
+    640,
+    440
+  ],
+  "points": {
+    "hand": [
+      250,
+      231
+    ],
+    "part": [
+      346,
+      193
+    ],
+    "target": [
+      366,
+      237
+    ]
+  }
+}

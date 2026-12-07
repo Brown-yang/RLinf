@@ -1,0 +1,22 @@
+{
+  "status": "pilot",
+  "camera": "C10095_rgb.mp4",
+  "source_fps": 60,
+  "annotation_fps": 30,
+  "stride": 2,
+  "history_samples": 5,
+  "forecast_samples": 1,
+  "label_source": "CoTracker3 offline point tracks reviewed for persistence of role identity",
+  "coordinate_system": "original full 1920x1080 image, x and y independently mapped to [-1,1]",
+  "metric": "mean absolute error across x,y of next-sample change in part minus hand or part minus target",
+  "primary_aggregation": "average within recording, then equally weight held-out recordings",
+  "seed": 42,
+  "epochs": 3,
+  "learning_rate": 0.001,
+  "shuffled_history_seed": 67231,
+  "selection": "one checkpoint at end of prespecified epoch count; no validation-driven model selection",
+  "unit_of_split": "full recording ID",
+  "video_bytes_limit": 5000000000,
+  "annotation_file": "annotations/fine-grained-annotations/train.csv",
+  "annotation_sha256": "748cd23d772d2ecf9c4506378401d26765afc5c096bc7b2c802e5733fcefa766"
+}

@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715",
+  "action": "position second wheel",
+  "annotation_id": "0215933",
+  "annotation_30fps": [
+    4348,
+    4402
+  ],
+  "start": 8728,
+  "frames": 29,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    300,
+    0,
+    1200,
+    900
+  ],
+  "points": {
+    "hand": [
+      836,
+      232
+    ],
+    "part": [
+      876,
+      236
+    ],
+    "target": [
+      800,
+      202
+    ]
+  }
+}

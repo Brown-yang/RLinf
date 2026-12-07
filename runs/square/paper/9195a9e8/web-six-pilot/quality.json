@@ -1,0 +1,181 @@
+[
+  {
+    "source_id": "nusar-2021_action_both_9011-a01_9011_user_id_2021-02-01_153724",
+    "directory": "../web-single",
+    "action": "fasten tread",
+    "intervals": [
+      [
+        0,
+        71
+      ]
+    ],
+    "review": "Three identities remain visible throughout fastening; the emblem follows the receiving body."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9011-a01_9011_user_id_2021-02-01_153724",
+    "directory": "../web-single/attempt-15364",
+    "action": "position tread",
+    "intervals": [
+      [
+        0,
+        15
+      ]
+    ],
+    "review": "Retain the initial placement. The approaching hand hides the tread landmark, then leaves the body; discard the remainder including reappearances."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9011-a01_9011_user_id_2021-02-01_153724",
+    "directory": "../web-single/attempt-15198",
+    "action": "position tread",
+    "intervals": [],
+    "review": "The detached rim becomes occluded during rotation. All three points visible together only on the query frame."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9033-b04d_9033_user_id_2021-02-04_135802",
+    "directory": "clips/nusar-2021_action_both_9033-b04d_9033_user_id_2021-02-04_135802/1",
+    "action": "position roller arm",
+    "intervals": [
+      [
+        0,
+        39
+      ]
+    ],
+    "review": "Thumb and orange roller-arm connector approach the receiving blue roof landmark. Exclude terminal thumb dropout and isolated reappearance."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9033-b04d_9033_user_id_2021-02-04_135802",
+    "directory": "clips/nusar-2021_action_both_9033-b04d_9033_user_id_2021-02-04_135802/2",
+    "action": "position cabin",
+    "intervals": [
+      [
+        0,
+        9
+      ]
+    ],
+    "review": "Blue cabin top and thumb remain visible. Chassis point disappears behind the fingers after initial approach; drop subsequent frames."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715",
+    "directory": "clips/nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715/2",
+    "action": "position cabin",
+    "intervals": [
+      [
+        0,
+        25
+      ]
+    ],
+    "review": "Cabin approaches the gray chassis. Both remain identifiable through sample 25; exclude later occlusion and reappearance."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715",
+    "directory": "clips/nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715/1",
+    "action": "position dump bed",
+    "intervals": [
+      [
+        0,
+        28
+      ]
+    ],
+    "review": "Crop starts 16 sampled frames later within the same labelled approach. Initial lift lost all common visibility after two frames; reacquired hand, bed and receiving chassis remain distinct in the shortened segment."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715",
+    "directory": "clips/nusar-2021_action_both_9036-b02a_9036_user_id_2021-02-17_162715/3",
+    "action": "position second wheel",
+    "intervals": [],
+    "review": "Wheel is concealed in grasp at approach. A later query survives only six samples before fingertip occlusion, with uncertain rim identity. Reject the segment."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134",
+    "directory": "clips/nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134/1",
+    "action": "position engine cover",
+    "intervals": [
+      [
+        0,
+        12
+      ]
+    ],
+    "review": "Track the back of the manipulating hand, green cover and separate body window. Exclude samples after the fingers cover the lid."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134",
+    "directory": "clips/nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134/2",
+    "action": "position spare wheel",
+    "intervals": [],
+    "review": "Wheel rim disappears into the grasp as it approaches the receiving green shell. No sustained six-sample interval with verified wheel identity."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134",
+    "directory": "clips/nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134/3",
+    "action": "position rear roof",
+    "intervals": [
+      [
+        0,
+        30
+      ]
+    ],
+    "review": "Rear roof approaches and seats on the green body. Back of hand, roof surface and body window remain distinct."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229",
+    "directory": "clips/nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229/1",
+    "action": "position nut",
+    "intervals": [],
+    "review": "The small nut stays against the fingers and body edge. Its identity cannot be distinguished reliably from adjacent yellow plastic despite high tracker visibility."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229",
+    "directory": "clips/nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229/3",
+    "action": "position dump bed",
+    "intervals": [
+      [
+        0,
+        33
+      ]
+    ],
+    "review": "Gray bed rim stays separate from the marked yellow receiver and hand. End before receiver disappearance and rotation."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229",
+    "directory": "clips/nusar-2021_action_both_9016-b06a_9016_user_id_2021-02-17_141229/2",
+    "action": "position tilter",
+    "intervals": [
+      [
+        0,
+        26
+      ]
+    ],
+    "review": "Initial query drifted onto the background during lift. Requery after approach on the yellow tilter top, receiving body graphic, and back of hand; stop before hand release."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714",
+    "directory": "clips/nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714/1",
+    "action": "position front bumper",
+    "intervals": [
+      [
+        0,
+        18
+      ]
+    ],
+    "review": "Light bumper and chassis approach under the stabilizing hand. End at first part visibility loss; later intermittent reappearances are excluded."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714",
+    "directory": "clips/nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714/2",
+    "action": "position body",
+    "intervals": [],
+    "review": "Shell lift and rotation cause hand dropout. Later apparent shell track follows the other hand across the chassis. No verified six-frame window."
+  },
+  {
+    "source_id": "nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714",
+    "directory": "clips/nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714/3",
+    "action": "position interior",
+    "intervals": [
+      [
+        0,
+        9
+      ]
+    ],
+    "review": "After lift, track the stabilizing hand, dark interior assembly, and red receiving body. End before left fingers cover the workpiece."
+  }
+]

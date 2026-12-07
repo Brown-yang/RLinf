@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134",
+  "action": "position engine cover",
+  "annotation_id": "0019456",
+  "annotation_30fps": [
+    4513,
+    4545
+  ],
+  "start": 9042,
+  "frames": 25,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    416,
+    296,
+    640,
+    440
+  ],
+  "points": {
+    "hand": [
+      200,
+      142
+    ],
+    "part": [
+      376,
+      206
+    ],
+    "target": [
+      384,
+      312
+    ]
+  }
+}

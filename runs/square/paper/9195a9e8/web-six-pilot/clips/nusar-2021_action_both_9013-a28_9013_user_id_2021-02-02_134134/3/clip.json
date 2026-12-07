@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9013-a28_9013_user_id_2021-02-02_134134",
+  "action": "position rear roof",
+  "annotation_id": "0019336",
+  "annotation_30fps": [
+    3942,
+    4019
+  ],
+  "start": 7912,
+  "frames": 31,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    435,
+    290,
+    640,
+    440
+  ],
+  "points": {
+    "hand": [
+      181,
+      188
+    ],
+    "part": [
+      415,
+      158
+    ],
+    "target": [
+      365,
+      314
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "video": "../../../recordings/nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714/C10095_rgb.mp4",
+  "source_id": "nusar-2021_action_both_9083-a26_9083_user_id_2021-02-16_112714",
+  "action": "position interior",
+  "annotation_id": "0522052",
+  "annotation_30fps": [
+    5132,
+    5177
+  ],
+  "start": 10292,
+  "frames": 31,
+  "stride": 2,
+  "source_fps": 60.0,
+  "crop": [
+    638,
+    185,
+    640,
+    440
+  ],
+  "points": {
+    "hand": [
+      312,
+      167
+    ],
+    "part": [
+      256,
+      257
+    ],
+    "target": [
+      392,
+      237
+    ]
+  }
+}
