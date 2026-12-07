@@ -1,0 +1,9 @@
+demo,source_video_divergence_step,instrumented_3cm_divergence_step,first_expert_reach,first_sft_reach,expert_first_close,sft_first_close,first_chunk_translation_mae,first_chunk_grip_sign_agree
+demo_967,4,5,45,,55,48,0.3658218785175677,1.0
+demo_139,4,5,50,,80,64,0.3477179579618485,1.0
+demo_879,4,5,42,,55,40,0.5316583972466126,1.0
+demo_623,6,6,46,,56,80,0.3502547201477882,1.0
+demo_693,4,5,59,,79,40,0.42936011330093526,1.0
+demo_295,6,5,57,,79,40,0.49419289008308304,1.0
+demo_327,4,6,35,33,53,48,0.45274055315575207,1.0
+demo_742,8,5,59,,79,32,0.4143534204354862,1.0

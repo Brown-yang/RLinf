@@ -16,6 +16,7 @@
 
 import argparse
 import csv
+import fcntl
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -42,7 +43,19 @@ def main():
     parser.add_argument("split", choices=["development", "reward_test"])
     parser.add_argument("--limit", type=int)
     parser.add_argument("--raw-only", action="store_true")
+    parser.add_argument(
+        "--calibrated-only",
+        action="store_true",
+        help="Compare raw Wan with geometry and response calibrated checkpoints.",
+    )
     args = parser.parse_args()
+    with (root / "logs" / f"measure-response-{args.split}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        measure(args)
+
+
+def measure(args):
+
     actor = make_actor(
         SimpleNamespace(
             policy="/home/wy2025030152/Models/RLinf-Pi05-LIBERO-SFT",
@@ -57,7 +70,10 @@ def main():
     models = {"raw": None}
     if not args.raw_only:
         for p in sorted((root / "checkpoints/controls").glob("*.pt")):
-            if p.stem.startswith("check-"):
+            if p.stem.startswith("check-") or (
+                args.calibrated_only
+                and not p.stem.startswith(("scratch-geometry-", "scratch-response-"))
+            ):
                 continue
             cls = (
                 AbsoluteTransition
@@ -69,6 +85,8 @@ def main():
     output.mkdir(exist_ok=True)
     with torch.inference_mode():
         for p in sorted((root / "cache" / args.split).glob("*.npz"))[: args.limit]:
+            if all((output / f"{p.stem}-{arm}.csv").is_file() for arm in models):
+                continue
             name, offset = p.stem.rsplit("_", 1)
             seed = 851000 + int(name.split("_")[-1]) * 500 + int(offset)
             with np.load(p) as z:

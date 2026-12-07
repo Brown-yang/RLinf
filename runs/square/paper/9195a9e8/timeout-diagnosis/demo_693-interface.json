@@ -1,0 +1,1 @@
+{"initial_state_max_error": 0.0, "camera_export_mae": 0.0, "rgb_roundtrip_max": 0, "action_roundtrip_max": [1.1102230246251565e-16, 0.0, 0.0, 0.0, 2.7755575615628914e-17, 0.0, 0.0], "model_horizon": 10, "executed_chunk": 8}

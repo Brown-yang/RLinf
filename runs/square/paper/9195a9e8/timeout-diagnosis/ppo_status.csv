@@ -1,0 +1,11 @@
+run,optimizer_updates,wan_calls,train_wall_gpu_hours,eval_episodes,success,ever_success,timeout,same_initial_states_and_seeds_as_sft,checkpoint
+raw-credit-n2-s11,2,2650,0.44478070605132314,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-credit-n2-s11/policy.pt
+raw-credit-n2-s23,2,2650,0.54958695893952,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-credit-n2-s23/policy.pt
+raw-credit-n2-s37,2,2650,0.5829958937182609,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-credit-n2-s37/policy.pt
+raw-terminal-n2-s11,2,100,0.04764865384074963,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-terminal-n2-s11/policy.pt
+raw-terminal-n2-s23,2,100,0.06612476050336327,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-terminal-n2-s23/policy.pt
+raw-terminal-n2-s37,2,100,0.074502037407106,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-terminal-n2-s37/policy.pt
+raw-terminal-n53-s11,53,2650,0.6896608750253088,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-terminal-n53-s11/policy.pt
+raw-terminal-n53-s23,53,2650,0.5693095030335502,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-terminal-n53-s23/policy.pt
+raw-terminal-n53-s37,53,2650,0.6939005539183402,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper/9195a9e8/checkpoints/raw-terminal-n53-s37/policy.pt
+sft,0,0,0.0,100,0,0,100,1,/home/wy2025030152/VLA-ObjectCredit/runs/square/paper-reward-audit-v1/sft64-epoch4.pt

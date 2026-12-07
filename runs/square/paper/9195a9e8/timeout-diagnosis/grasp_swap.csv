@@ -1,0 +1,5 @@
+demo,seed,expert_channels,steps,min_handle_m,max_nut_rise_m,first_bilateral_grasp,first_grasp_and_lift
+demo_967,54100,arm,120,0.022013122794682538,0,51,
+demo_967,54100,gripper,120,0.11859682614480697,0,,
+demo_139,54101,arm,120,0.02152090125389244,0.16428312801005196,59,97
+demo_139,54101,gripper,120,0.154142294753039,0,,
