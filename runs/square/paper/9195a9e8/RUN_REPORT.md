@@ -1,5 +1,9 @@
 # Checklist reconciliation at 9195a9e8
 
+## Status on December 9
+
+The locked simulation training and evaluation queue finished on December 8 at 23:13 China Standard Time. All nine Web PPO policies timed out on all 100 shared evaluation starts. Table I has no direction-evaluable boundaries. The [independent recalculation](independent-audit/recomputed.csv) checked 200 boundary estimates, the episode counts for six equal-budget policies, and 384 response records. Remaining simulation deliverables include the matched-frame examples for item 08 and the remaining final table checks for item 15. Physical trials are deferred. The entries below record the experiment history.
+
 Fast-forwarded from c785705d to 9195a9e8ddde3ee2e1c7f60948c33adb7e831900. Prior outputs remain under paper-reward-audit-v1. Commands, times and exit codes are recorded per stage under logs. All new measurements use a separate run directory.
 
 | Item | Evidence and remaining acceptance work |
