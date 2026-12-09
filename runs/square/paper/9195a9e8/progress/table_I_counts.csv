@@ -1,3 +1,4 @@
 method,reference_complete_n,uncertain_n,negative_n,negative_correct,negative_as_positive,negative_as_zero,positive_n,positive_correct,positive_as_negative,positive_as_zero,negative_then_success_n,negative_then_success_errors
+full,100,100,0,0,0,0,0,0,0,0,0,0
 raw,100,100,0,0,0,0,0,0,0,0,0,0
 terminal-minus-SFT-critic,100,100,0,0,0,0,0,0,0,0,0,0

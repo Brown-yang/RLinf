@@ -1,3 +1,7 @@
 method,training_seeds,shared_layouts,success_rate,seed_sd,paired_delta_vs_SFT,crossed_bootstrap_low,crossed_bootstrap_high
+full-credit-n2,3,100,0.0,0.0,0.0,0.0,0.0
+locked-web-credit-n2,3,100,0.0,0.0,0.0,0.0,0.0
+locked-web-terminal-n2,3,100,0.0,0.0,0.0,0.0,0.0
 raw-credit-n2,3,100,0.0,0.0,0.0,0.0,0.0
 raw-terminal-n2,3,100,0.0,0.0,0.0,0.0,0.0
+web-credit-n2,3,100,0.0,0.0,0.0,0.0,0.0
