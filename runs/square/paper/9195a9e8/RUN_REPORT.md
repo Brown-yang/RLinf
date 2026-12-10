@@ -1,5 +1,30 @@
 # Checklist reconciliation at 9195a9e8
 
+## Final simulation verification (items 08 and 15)
+
+The [case readouts](figures/mechanism-cases.csv) compare the same recorded endpoint, raw Wan prediction and calibrated Wan prediction for both branches of each perturbation pair. We used the 100-demonstration, seed-11 response-calibrated model and all 64 held-out pairs. The selection rule was set before rendering and after the numerical evaluation: take the most negative, most positive and closest-to-zero change in absolute response magnitude error relative to raw Wan. These illustrative cases do not estimate the frequency of improvement.
+
+| Case | Pair and figure | Change in error |
+|---|---|---:|
+| Largest improvement | [demo_524_32](figures/mechanism-demo_524_32.png) | −0.118323 |
+| Largest deterioration | [demo_482_20](figures/mechanism-demo_482_20.png) | +0.100782 |
+| Smallest absolute change | [demo_467_32](figures/mechanism-demo_467_32.png) | +0.000006 |
+
+Rows denote the two branches, sorted by realized offset along the perturbation axis. Columns share each branch's observation history and eight executed commands. Displacement is the change in part-minus-hand and part-minus-target coordinates from the last history frame, measured by the same frozen image reader. Policy xyz is the mean of the next eight predicted translation commands in controller units. Recomputing the between-branch policy response reproduced the archived vectors to absolute tolerance 0.00001. Each figure has a corresponding server clip at `video/mechanism-<pair>.mp4`. Both final RGB images in each replay matched the cached simulator endpoints exactly before video encoding. All three 13-frame clips decoded successfully. [Video paths and SHA-256](figures/mechanism-video-sha256.txt)
+
+An independent calculation checked 1,301 published simulation rows, including the 100 uncertain boundary intervals for each credit estimator, per-policy exact binomial intervals, paired and crossed-bootstrap outcomes, and 948 component rows with demonstration-clustered intervals. All seven simulation LaTeX tables agreed cell by cell with their CSVs. The single-policy 0/100 success interval is the two-sided exact binomial interval, approximately [0, 0.03622]. Paired bootstrap differences are identically zero on these observed layouts. [Verification inventory](independent-audit/final/verified-table-rows.csv)
+
+Reproduce from the repository root with the server assets and a fresh audit output directory:
+
+```bash
+source runs/square/paper/9195a9e8/environment.sh
+"$P" "$F/mechanism_panels.py"
+"$P" "$F/replay_panel_clips.py"
+"$P" "$F/verify_final_tables.py" "$(mktemp -d)"
+```
+
+The scoped simulation deliverables for items 08 and 15 are complete. Physical outcomes remain unmeasured.
+
 ## Status on December 9
 
 The locked simulation training and evaluation queue finished on December 8 at 23:13 China Standard Time. All nine Web PPO policies timed out on all 100 shared evaluation starts. Table I has no direction-evaluable boundaries. The [independent recalculation](independent-audit/recomputed.csv) checked 200 boundary estimates, the episode counts for six equal-budget policies, and 384 response records. Remaining simulation deliverables include the matched-frame examples for item 08 and the remaining final table checks for item 15. Physical trials are deferred. The entries below record the experiment history.
